@@ -18,7 +18,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve,dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createHash, createPublicKey, randomBytes, timingSafeEqual, verify } from 'node:crypto';
+import { createHmac, createPublicKey, randomBytes, timingSafeEqual, verify } from 'node:crypto';
 import sharp from 'sharp';
 import { articles as editorialArticles, articlePath } from './content/articles.mjs';
 import { topics, edges, edition } from './content/catalog.mjs';
@@ -80,13 +80,14 @@ const moduleFiles = {
     return [filename,['public'+filename,'image/webp']];
   })))
 };
-const digest = value => createHash('sha256').update(value).digest();
-const authorized = (req,user,secret) => {
-  if (!secret) return false;
-  const actual = req.headers.authorization || '';
-  const wanted = 'Basic '+Buffer.from(user+':'+secret).toString('base64');
-  return timingSafeEqual(digest(actual), digest(wanted));
-};
+// These process-local tags are for constant-time header comparison only.
+const comparisonKey = randomBytes(32);
+const authorizationTag = value => createHmac('sha256',comparisonKey).update(value).digest();
+const expectedAuthorization = (user,secret) => secret
+  ? authorizationTag('Basic '+Buffer.from(user+':'+secret).toString('base64'))
+  : null;
+const authorized = (req,expected) => Boolean(expected&&
+  timingSafeEqual(authorizationTag(req.headers.authorization||''),expected));
 const send = (res,status,body,type='text/plain; charset=utf-8') => {
   res.writeHead(status,{'Content-Type':type});
   res.end(res.req.method==='HEAD'?undefined:body);
@@ -184,6 +185,8 @@ export async function start(options={}) {
   if (!loopback && !production && password.length<16) throw new Error('Remote preview requires POSTLOGIC_PREVIEW_PASSWORD of at least 16 characters.');
   if (modPassword && modPassword.length<16) throw new Error('Moderator password must be at least 16 characters.');
   if (password && password===modPassword) throw new Error('Use different preview and moderator passwords.');
+  const moderatorAuthorization=expectedAuthorization('moderator',modPassword);
+  const previewAuthorization=expectedAuthorization('preview',password);
   const secret=options.rateSecret??process.env.POSTLOGIC_RATE_SECRET??randomBytes(24).toString('hex');
   const identity=requester(secret,options.trustedProxy??process.env.POSTLOGIC_TRUSTED_PROXY??'');
   const aiConcurrency=options.aiConcurrency??Number(process.env.POSTLOGIC_ASK_CONCURRENCY??2);
@@ -271,7 +274,7 @@ export async function start(options={}) {
     const translationConsole=path==='/moderation/translations';
     const isMod=['/moderation/factor','/moderation','/moderation/signal-check','/api/moderation','/moderation/notices','/api/notices/admin'].includes(path)||isRadarAdmin||contributionAdmin||translationConsole;
     if(isMod||contributionForm||path==='/api/notices'||path==='/api/ask'||path==='/api/radar/ask')res.setHeader('Cache-Control','private, no-store');
-    const mod=authorized(req,'moderator',modPassword);
+    const mod=authorized(req,moderatorAuthorization);
     const fp=identity.fingerprint(req);
     const articles=attachLibrary();
     const articleBySlug=Object.fromEntries(articles.map(a=>[a.slug,a]));
@@ -291,7 +294,7 @@ export async function start(options={}) {
         publicRadar?'User-agent: *\nDisallow: /\nAllow: /radar\nAllow: /legal\nAllow: /privacy\nDisallow: /radar/admin\nAllow: /article/radar-\nAllow: /social/radar-\nAllow: /media/editorial/radar-\nAllow: /style.css\nAllow: /client.js\nAllow: /theme.js\nAllow: /fonts/\nSitemap: '+view.origin+'/radar/sitemap.xml\n':'User-agent: *\nDisallow: /\n';
       return send(res,200,robots);
     }
-    const previewAccess=production||!password||authorized(req,'preview',password)||(isMod&&mod);
+    const previewAccess=production||!password||authorized(req,previewAuthorization)||(isMod&&mod);
     if (!previewAccess&&!publicRoute) {
       if (!storage.allow('auth',fp,60,20)) return send(res,429,'Please try again later.');
       res.setHeader('WWW-Authenticate','Basic realm="POSTLOGIC preview", charset="UTF-8"');

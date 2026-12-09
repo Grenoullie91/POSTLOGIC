@@ -22,7 +22,7 @@ test('contributions survive restart, are private and separate acceptance from pu
       assert.match(html,path.startsWith('/de')?/<html lang="de"/:/Submit for editorial review/);
       const token=html.match(/name="token" value="([^"]+)"/)?.[1];
       assert.ok(token);
-      const input={token,kind,title:'FROSTED_CAMPUS_PRIVATE_'+kind,description:'A campus pitch with a question to examine.',contact:'Test <name>',email:'editor@example.invalid',language:'de',
+      const input={token,kind,title:'FROSTED_CAMPUS_PRIVATE_'+kind,description:'A campus pitch with a question to examine.',contact:'Test <name>',email:"editor+qa?&'@example.invalid",language:'de',
         ...(kind==='repository'?{repository:'https://github.com/simonw/datasette',relationship:'reader'}:{})};
       const missing=await post(path,{...input,email:'bad address'});
       assert.equal(missing.status,422);
@@ -39,6 +39,7 @@ test('contributions survive restart, are private and separate acceptance from pu
     app=await start(opts);
     const path='/moderation/contributions';
     assert.equal((await get(path)).status,401);
+    assert.equal((await get(path,{Authorization:auth.slice(0,-2)+'xx'})).status,401);
     const queue=await get(path+'?kind=campus&status=received',{Authorization:auth});
     assert.equal(queue.status,200);
     assert.equal(queue.headers.get('cache-control'),'private, no-store');
@@ -49,12 +50,12 @@ test('contributions survive restart, are private and separate acceptance from pu
     assert.equal((await post(detail,{status:'accepted',note:'Keep original material privately.'},{Authorization:auth})).status,303);
     const page=await (await get(detail,{Authorization:auth})).text();
     assert.match(page,/Accepted/);
-    assert.match(page,/editor@example.invalid/);
+    assert.match(page,/editor\+qa\?&amp;&#39;@example\.invalid/);
     assert.match(page,/Test &lt;name&gt;/);
-    assert.match(page,/mailto:editor@example.invalid\?subject=/);
+    assert.match(page,/mailto:editor%2Bqa%3F%26%27@example\.invalid\?subject=/);
     for(const route of ['/journal?q=FROSTED_CAMPUS_PRIVATE','/rss.xml','/sitemap.xml','/','/radar','/contribute/'+refs[3]]){
       const res=await get(route);
-      assert.doesNotMatch(await res.text(),/FROSTED_CAMPUS_PRIVATE_campus|editor@example\.invalid/);
+      assert.doesNotMatch(await res.text(),/FROSTED_CAMPUS_PRIVATE_campus|editor(?:@|\+qa)/);
     }
     assert.equal((await post(detail,{action:'archive'},{Authorization:auth})).status,303);
     assert.doesNotMatch(await (await get(path,{Authorization:auth})).text(),new RegExp(refs[3]));
