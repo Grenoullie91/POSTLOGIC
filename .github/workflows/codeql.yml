@@ -1,5 +1,6 @@
 name: CodeQL
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   schedule:
@@ -9,6 +10,7 @@ permissions:
   security-events: write
 jobs:
   analyze:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
