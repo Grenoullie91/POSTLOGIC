@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the project and the exact revision used."
+title: "POSTLOGIC"
+type: software
+authors:
+  - given-names: Patrick
+    family-names: Haas
+repository-code: "https://github.com/Grenoullie91/POSTLOGIC"
+url: "https://postlogic.online/"
+version: "0.1.0"

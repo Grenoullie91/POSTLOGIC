@@ -1,0 +1,5 @@
+# Repository proposals
+
+Use the GitHub [proposal form](https://github.com/Grenoullie91/POSTLOGIC/issues/new?template=repository.yml). Provide a canonical `https://github.com/owner/name` URL and a full audited commit SHA. Describe the software, topic, value to readers, repo owner, credited authors and maintainers. Supply a license reference, date of examination, evidence links, limitations and conflicts. A commit-pinned license or documentation link lets a reviewer reproduce your inspection.
+
+A maintainer can place a validated JSON proposal under `proposals/` as `owner--name.json` in lowercase. The validator uses the same `owner/name` identity as the Radar store. It checks structure, URL forms, immutable revisions and duplicate identity. Review authorship and reuse rights against the original project. Record whether the scope was static inspection or actual reproduction. Proposals are editorial input. They do not install dependencies, execute repository code or promote anything into Radar. Accepted, reviewed suggestions use the existing Radar intake model. This directory is not a second public ranking.

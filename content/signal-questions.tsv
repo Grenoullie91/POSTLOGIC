@@ -1,0 +1,2 @@
+id	topic	type	difficulty	article	section	goal	prompt	options	explanation
+example-scope	agents	single	1	agent-permissions	2	Distinguish a proposal from a completed change	What does a proposed status change establish?	*That a change has been requested|That a change has completed|That the record has been published	A request reports intent. Completion and publication need their own evidence.

@@ -1,0 +1,10 @@
+# Editorial and evidence methodology
+
+1. **Start with a testable question.** Specify the claim, affected system and conditions. Link to the first-party paper, specification, measurement or repository revision. Secondary sources can add context.
+2. **Record the publication type.** A preprint, accepted manuscript, conference paper and vendor claim have different evidentiary status. Use the paper's actual version or venue. Distinguish an independent replication from a result by the authors.
+3. **Record what the source supports.** State the task, baseline, population or workload, measurement procedure and limitations. Separate reported results from editorial interpretation, from illustrative scenarios and from forecasts. Compare under the same conditions where possible. If results disagree, show the competing findings and the variables that might explain them.
+4. **Read software at a specific revision.** Identify the owner, maintainers and credited authors separately. Check license evidence in the revision, and document which files and behavior were inspected. Distinguish a source walk-through from code that actually ran. Repo Radar uses signals for utility, change, maintenance, documentation and relevance. A ranking is a triage signal and does not establish safety, quality or permission to reuse.
+5. **Record AI assistance and review.** Model-assisted draft, translation or source-check output needs verification. Automated checks can enforce prerequisites, visible links, source coverage and exact revision binding. They cannot establish that an experimental claim is valid. POSTLOGIC editorial checks are not independent scientific peer review.
+6. **Keep corrections traceable.** Preserve initial publication and record corrections with a new revision. Replace or withdraw dependent material when supporting sections change. Disclose conflicts and cite relevant sources with enough detail for a reader to trace them. A submitted source or a high ranking never guarantees publication.
+
+Send a dated reference with the relevant passage and basis for a correction through the [editorial report form](https://postlogic.online/report).

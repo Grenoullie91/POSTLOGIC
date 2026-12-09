@@ -1,0 +1,16 @@
+name: Reproducible defect or documentation correction
+description: Help improve the POSTLOGIC source preview
+body:
+  - type: textarea
+    id: observation
+    attributes:
+      label: What did you observe?
+      description: Include the affected route, commit and reproducible steps. Use only synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title description">
+  <title id="title">POSTLOGIC</title>
+  <desc id="description">Evidence first. Then what? An illustration of connected sources, claims and decisions.</desc>
+  <rect x="1" y="1" width="958" height="358" rx="20" fill="#14111b" stroke="#6b5b84" stroke-width="2"/>
+  <g transform="translate(43,38)">
+    <rect width="64" height="64" rx="14" fill="#15111f"/>
+    <path d="M16 32 30 18l14 14-14 14zM39 18l14 14-14 14" fill="none" stroke="#c6b3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="10" cy="32" r="3" fill="#f2e7ff"/>
+  </g>
+  <g font-family="system-ui,sans-serif">
+    <text x="121" y="79" fill="#f4eef9" font-size="24" font-weight="700" letter-spacing="3">POSTLOGIC</text>
+    <text x="62" y="168" fill="#f4eef9" font-size="55" font-weight="700">Evidence first.</text>
+    <text x="62" y="230" fill="#c6b3ff" font-size="55" font-weight="700">Then what?</text>
+    <text x="65" y="290" fill="#d2c8e3" font-size="21">Independent technology publishing</text>
+  </g>
+  <g stroke="#77649d" fill="none">
+    <path d="M556 183 645 95 736 180 832 98M556 183 665 271 736 180 864 248M645 95 665 271M832 98 864 248" stroke-width="2"/>
+    <circle cx="736" cy="180" r="67" stroke-dasharray="4 8"/>
+    <circle cx="736" cy="180" r="49"/>
+  </g>
+  <g fill="#c6b3ff">
+    <circle cx="556" cy="183" r="7"/><circle cx="645" cy="95" r="10"/><circle cx="665" cy="271" r="8"/><circle cx="736" cy="180" r="18"/><circle cx="832" cy="98" r="9"/><circle cx="864" cy="248" r="8"/>
+  </g>
+</svg>

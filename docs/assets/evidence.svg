@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="474" viewBox="0 0 760 474" role="img" aria-labelledby="title">
+<title id="title">Editorial workflow</title>
+<rect x="1" y="1" width="758" height="472" rx="18" fill="#14111b" stroke="#6b5b84" stroke-width="2"/>
+<text x="35" y="50" font-family="system-ui,sans-serif" font-size="32" font-weight="700" fill="#f4eef9">Editorial workflow</text>
+<rect x="35" y="76" width="690" height="76" rx="9" fill="#211a2d" stroke="#77649d"/><circle cx="59" cy="101" r="6" fill="#c6b3ff"/><text x="78" y="109" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#f4eef9">Find the original source</text><text x="78" y="135" font-family="system-ui,sans-serif" font-size="19" fill="#d2c8e3">Record version, date and source type</text>
+<path d="M59 152v19m-4-5 4 5 4-5" fill="none" stroke="#c6b3ff" stroke-width="2"/>
+<rect x="35" y="172" width="690" height="76" rx="9" fill="#211a2d" stroke="#77649d"/><circle cx="59" cy="197" r="6" fill="#c6b3ff"/><text x="78" y="205" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#f4eef9">State what the evidence supports</text><text x="78" y="231" font-family="system-ui,sans-serif" font-size="19" fill="#d2c8e3">Separate claims, interpretations and scenarios</text>
+<path d="M59 248v19m-4-5 4 5 4-5" fill="none" stroke="#c6b3ff" stroke-width="2"/>
+<rect x="35" y="268" width="690" height="76" rx="9" fill="#211a2d" stroke="#77649d"/><circle cx="59" cy="293" r="6" fill="#c6b3ff"/><text x="78" y="301" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#f4eef9">Review the exact revision</text><text x="78" y="327" font-family="system-ui,sans-serif" font-size="19" fill="#d2c8e3">Check sources and record scope and limits</text>
+<path d="M59 344v19m-4-5 4 5 4-5" fill="none" stroke="#c6b3ff" stroke-width="2"/>
+<rect x="35" y="364" width="690" height="76" rx="9" fill="#211a2d" stroke="#77649d"/><circle cx="59" cy="389" r="6" fill="#c6b3ff"/><text x="78" y="397" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#f4eef9">Release and correct</text><text x="78" y="423" font-family="system-ui,sans-serif" font-size="19" fill="#d2c8e3">Keep a visible record of substantive changes</text>
+</svg>

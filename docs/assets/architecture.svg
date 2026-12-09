@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" role="img" aria-labelledby="title description">
+  <title id="title">Application architecture</title>
+  <desc id="description">The browser sends HTTP requests. The server reads editorial data and communicates with local SQLite stores.</desc>
+  <rect x="1" y="1" width="758" height="388" rx="18" fill="#14111b" stroke="#6b5b84" stroke-width="2"/>
+  <g stroke="#c6b3ff" stroke-width="2" fill="none">
+    <path d="M380 127v31m-6-6 6 6 6-6"/>
+    <path d="M380 250v20H200v25m-6-6 6 6 6-6M380 270h180v25m-6-6 6 6 6-6"/>
+  </g>
+  <g fill="#211a2d" stroke="#77649d">
+    <rect x="35" y="62" width="690" height="65" rx="8"/>
+    <rect x="35" y="160" width="690" height="90" rx="8"/>
+    <rect x="35" y="297" width="330" height="70" rx="8"/>
+    <rect x="395" y="297" width="330" height="70" rx="8"/>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#f4eef9" font-size="24" font-weight="700">
+    <text x="35" y="42" font-size="30">Application architecture</text>
+    <text x="55" y="103">Browser and local reading preferences</text>
+    <text x="55" y="200">Node.js HTTP application</text>
+    <text x="55" y="327">Editorial catalogue</text>
+    <text x="415" y="327">SQLite stores</text>
+  </g>
+  <g font-family="system-ui,sans-serif" fill="#d2c8e3" font-size="19">
+    <text x="55" y="227">Page rendering, retrieval and moderation</text>
+    <text x="55" y="352">Topics, articles, sources</text>
+    <text x="415" y="352">Submissions and operational state</text>
+  </g>
+</svg>

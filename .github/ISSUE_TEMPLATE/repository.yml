@@ -1,0 +1,33 @@
+name: Suggest an external repository
+description: Offer evidence for an editorial Repo Radar review
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Canonical GitHub repository URL
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Full commit SHA examined
+    validations:
+      required: true
+  - type: textarea
+    id: relevance
+    attributes:
+      label: Name, topic and value to readers
+    validations:
+      required: true
+  - type: textarea
+    id: governance
+    attributes:
+      label: Owner, maintainers, original attribution and conflicts
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: License source, examination date, evidence and limitations
+    validations:
+      required: true

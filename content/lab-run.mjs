@@ -1,0 +1,1 @@
+export const labRun={date:'2026-12-09',runtime:'Local preview',model:'None',method:'Read the fixture scope before comparing outputs.',result:'Synthetic exercise',limits:'No production measurements are bundled.'};

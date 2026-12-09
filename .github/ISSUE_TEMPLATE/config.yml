@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Hosted editorial proposals
+    url: https://postlogic.online/contribute
+    about: Pitch a campus project, research note, experiment or article privately.
+  - name: Security report
+    url: https://github.com/Grenoullie91/POSTLOGIC/security/advisories/new
+    about: Report a security concern privately.
