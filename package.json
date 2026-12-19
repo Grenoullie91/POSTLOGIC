@@ -13,7 +13,7 @@
     "test": "node --test test/*.test.mjs",
     "lint": "eslint .",
     "smoke": "node scripts/smoke.mjs",
-    "typecheck": "tsc --noEmit --strict --allowJs --checkJs --target ES2023 --module NodeNext scripts/proposals.mjs",
+    "typecheck": "tsc --noEmit --strict --allowJs --checkJs --target ES2023 --module NodeNext --types node scripts/proposals.mjs",
     "check:docs": "node scripts/check-docs.mjs",
     "check:proposals": "node scripts/proposals.mjs"
   },
