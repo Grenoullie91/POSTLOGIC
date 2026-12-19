@@ -13,7 +13,7 @@
     "test": "node --test test/*.test.mjs",
     "lint": "eslint .",
     "smoke": "node scripts/smoke.mjs",
-    "typecheck": "tsc --noEmit --strict --allowJs --checkJs --target ES2023 --module NodeNext scripts/proposals.mjs",
+    "typecheck": "tsc --noEmit --strict --allowJs --checkJs --target ES2023 --module NodeNext --types node scripts/proposals.mjs",
     "check:docs": "node scripts/check-docs.mjs",
     "check:proposals": "node scripts/proposals.mjs"
   },
@@ -29,7 +29,7 @@
     "@types/node": "22.20.7",
     "eslint": "10.17.0",
     "playwright": "1.66.0",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "license": "MIT"
 }
